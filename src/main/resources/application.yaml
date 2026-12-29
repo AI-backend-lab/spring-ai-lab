@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: backend
+  # IntelliJ 실행 시에도 프로젝트 루트의 .env 값을 읽는다 (도커 안에서는 compose 가 넣어줌)
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:${DB_PORT}/${DB_NAME}}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+logging:
+  file:
+    name: logs/app.log
+  logback:
+    rollingpolicy:
+      # 날짜별로 파일을 나누고, 하루 로그가 10MB 를 넘으면 .0 .1 ... 로 추가 분할
+      file-name-pattern: logs/app-%d{yyyy-MM-dd}.%i.log
+      max-file-size: 10MB
+      max-history: 30
+      total-size-cap: 1GB
